@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}File Upload - Vulnerable Django App{% endblock %}
+
+{% block content %}
+<h2>File Upload</h2>
+
+<div class="alert alert-danger">
+    <strong>VULNERABILITY:</strong> This file upload is vulnerable to path traversal and XXE attacks!
+</div>
+
+<form method="post" enctype="multipart/form-data">
+    <div class="form-group">
+        <label for="file">Select File:</label>
+        <input type="file" id="file" name="file" required>
+    </div>
+    
+    <div class="form-group">
+        <label for="description">Description:</label>
+        <textarea id="description" name="description" rows="3"></textarea>
+    </div>
+    
+    <button type="submit" class="btn btn-primary">Upload File</button>
+</form>
+
+<h3>Path Traversal Test Examples</h3>
+<div class="alert alert-warning">
+    <strong>Try uploading files with these names:</strong><br>
+    <code>../../../etc/passwd</code><br>
+    <code>..\..\..\windows\system32\drivers\etc\hosts</code><br>
+    <code>....//....//....//etc/passwd</code><br>
+    <code>%2e%2e%2f%2e%2e%2f%2e%2e%2fetc%2fpasswd</code>
+</div>
+
+<h3>XXE Test with XML Files</h3>
+<div class="alert alert-warning">
+    <strong>Create and upload XML files with XXE payloads:</strong><br>
+    <code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;<br>
+&lt;!DOCTYPE foo [&lt;!ENTITY xxe SYSTEM "file:///etc/passwd"&gt;]&gt;<br>
+&lt;foo&gt;&amp;xxe;&lt;/foo&gt;</code>
+</div>
+
+<h3>File Type Restrictions</h3>
+<div class="alert alert-info">
+    <strong>Current restrictions:</strong> None! All file types are allowed.<br>
+    <strong>This means:</strong> You can upload executable files, scripts, and malicious content.
+</div>
+
+<h3>Uploaded Files</h3>
+<div class="alert alert-info">
+    Files are stored in the <code>uploads/</code> directory without any validation or sanitization.
+</div>
+
+<h3>Security Issues</h3>
+<div class="alert alert-danger">
+    <strong>This upload form has multiple vulnerabilities:</strong><br>
+    - No file type validation<br>
+    - No file size limits<br>
+    - No path traversal protection<br>
+    - No malware scanning<br>
+    - No access control<br>
+    - XXE vulnerability for XML files<br>
+    - No CSRF protection
+</div>
+{% endblock %}

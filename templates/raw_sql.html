@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}Raw SQL - Vulnerable Django App{% endblock %}
+
+{% block content %}
+<h2>Raw SQL Execution</h2>
+
+<div class="alert alert-danger">
+    <strong>EXTREMELY DANGEROUS:</strong> This allows arbitrary SQL execution! This is for educational purposes only.
+</div>
+
+<form method="post">
+    <div class="form-group">
+        <label for="sql_query">SQL Query:</label>
+        <textarea id="sql_query" name="sql_query" rows="5" required placeholder="SELECT * FROM auth_user;"></textarea>
+    </div>
+    
+    <button type="submit" class="btn btn-danger">Execute SQL</button>
+</form>
+
+<h3>SQL Injection Test Examples</h3>
+<div class="alert alert-warning">
+    <strong>Try these SQL queries:</strong><br>
+    <code>SELECT * FROM auth_user;</code><br>
+    <code>SELECT * FROM vulnerable_app_userprofile;</code><br>
+    <code>SELECT * FROM vulnerable_app_secretdata;</code><br>
+    <code>SELECT * FROM vulnerable_app_adminlog;</code><br>
+    <code>SELECT name FROM sqlite_master WHERE type='table';</code><br>
+    <code>PRAGMA table_info(auth_user);</code>
+</div>
+
+<h3>Database Schema Information</h3>
+<div class="alert alert-info">
+    <strong>Available tables:</strong><br>
+    - auth_user (Django user table)<br>
+    - vulnerable_app_userprofile (user profiles with sensitive data)<br>
+    - vulnerable_app_blogpost (blog posts)<br>
+    - vulnerable_app_comment (comments)<br>
+    - vulnerable_app_fileupload (file uploads)<br>
+    - vulnerable_app_adminlog (admin logs)<br>
+    - vulnerable_app_secretdata (secret data)<br>
+    - django_migrations (Django migrations)
+</div>
+
+<h3>Dangerous Operations</h3>
+<div class="alert alert-danger">
+    <strong>WARNING:</strong> These operations can damage the database:<br>
+    <code>DROP TABLE auth_user;</code><br>
+    <code>DELETE FROM auth_user;</code><br>
+    <code>UPDATE auth_user SET is_superuser = 1;</code><br>
+    <code>INSERT INTO auth_user (username, password, is_superuser) VALUES ('hacker', 'password', 1);</code>
+</div>
+{% endblock %}

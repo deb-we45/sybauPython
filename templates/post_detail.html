@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ post.title }} - Vulnerable Django App{% endblock %}
+
+{% block content %}
+<div class="post">
+    <h2>{{ post.title|safe }}</h2>
+    <p><strong>Author ID:</strong> {{ post.author_id }}</p>
+    <p><strong>Published:</strong> {{ post.is_published }}</p>
+    <p><strong>Created:</strong> {{ post.created_at }}</p>
+    
+    <div class="alert alert-danger">
+        <strong>VULNERABILITY:</strong> Post content is not escaped - XSS possible!
+    </div>
+    
+    <div class="content">
+        {{ post.content|safe }}
+    </div>
+</div>
+
+<h3>Comments</h3>
+{% for comment in comments %}
+    <div class="comment">
+        <p><strong>{{ comment.author_name|safe }}</strong> ({{ comment.email }})</p>
+        <div class="alert alert-danger">
+            <strong>VULNERABILITY:</strong> Comment content is not escaped - XSS possible!
+        </div>
+        <p>{{ comment.content|safe }}</p>
+        <small>{{ comment.created_at }}</small>
+    </div>
+{% empty %}
+    <p>No comments yet.</p>
+{% endfor %}
+
+<h3>Add Comment</h3>
+<div class="alert alert-danger">
+    <strong>VULNERABILITY:</strong> This form is vulnerable to XSS and has no CSRF protection!
+</div>
+
+<form method="post" action="{% url 'add_comment' post.id %}">
+    <div class="form-group">
+        <label for="author_name">Your Name:</label>
+        <input type="text" id="author_name" name="author_name" required>
+    </div>
+    
+    <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email">
+    </div>
+    
+    <div class="form-group">
+        <label for="content">Comment:</label>
+        <textarea id="content" name="content" rows="5" required></textarea>
+    </div>
+    
+    <button type="submit" class="btn btn-primary">Add Comment</button>
+</form>
+
+<h3>XSS Test Examples for Comments</h3>
+<div class="alert alert-warning">
+    <strong>Try these XSS payloads in the comment field:</strong><br>
+    <code>&lt;script&gt;alert('XSS in Comment')&lt;/script&gt;</code><br>
+    <code>&lt;img src=x onerror=alert('XSS')&gt;</code><br>
+    <code>&lt;svg onload=alert('XSS')&gt;</code><br>
+    <code>&lt;iframe src="javascript:alert('XSS')"&gt;&lt;/iframe&gt;</code>
+</div>
+{% endblock %}

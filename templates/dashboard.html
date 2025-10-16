@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Vulnerable Django App{% endblock %}
+
+{% block content %}
+<h2>User Dashboard</h2>
+
+<div class="alert alert-danger">
+    <strong>VULNERABILITY:</strong> This dashboard exposes sensitive user information!
+</div>
+
+<h3>User Information</h3>
+<div class="post">
+    <p><strong>Username:</strong> {{ user_data.username }}</p>
+    <p><strong>Email:</strong> {{ user_data.email }}</p>
+    <p><strong>Is Superuser:</strong> {{ user_data.is_superuser }}</p>
+    <p><strong>Is Staff:</strong> {{ user_data.is_staff }}</p>
+    <p><strong>Last Login:</strong> {{ user_data.last_login }}</p>
+    <p><strong>Date Joined:</strong> {{ user_data.date_joined }}</p>
+</div>
+
+<h3>IDOR Testing</h3>
+<div class="alert alert-warning">
+    <strong>Try accessing other user profiles by changing the ID in the URL:</strong><br>
+    <a href="/profile/1/" class="btn btn-primary">Profile 1</a>
+    <a href="/profile/2/" class="btn btn-primary">Profile 2</a>
+    <a href="/profile/3/" class="btn btn-primary">Profile 3</a>
+    <a href="/profile/999/" class="btn btn-primary">Profile 999</a>
+</div>
+
+<h3>Quick Actions</h3>
+<div>
+    <a href="{% url 'create_post' %}" class="btn btn-primary">Create Post</a>
+    <a href="{% url 'file_upload' %}" class="btn btn-primary">Upload File</a>
+    <a href="{% url 'search_users' %}" class="btn btn-primary">Search Users</a>
+    <a href="{% url 'admin_logs' %}" class="btn btn-primary">View Admin Logs</a>
+    <a href="{% url 'secret_data' %}" class="btn btn-primary">View Secret Data</a>
+</div>
+
+<h3>Vulnerability Testing</h3>
+<div class="alert alert-info">
+    <strong>Test these vulnerabilities:</strong><br>
+    - <strong>IDOR:</strong> Access other user profiles by changing the ID<br>
+    - <strong>Information Disclosure:</strong> Check admin logs and secret data<br>
+    - <strong>SQL Injection:</strong> Use the search function<br>
+    - <strong>XSS:</strong> Create posts with HTML/JavaScript<br>
+    - <strong>XXE:</strong> Upload XML files or use XML processor<br>
+    - <strong>Path Traversal:</strong> Upload files with malicious names
+</div>
+{% endblock %}

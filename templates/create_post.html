@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Post - Vulnerable Django App{% endblock %}
+
+{% block content %}
+<h2>Create New Post</h2>
+
+<div class="alert alert-danger">
+    <strong>VULNERABILITY:</strong> This form is vulnerable to XSS attacks! HTML/JavaScript will be executed.
+</div>
+
+<form method="post">
+    <div class="form-group">
+        <label for="title">Title:</label>
+        <input type="text" id="title" name="title" required>
+    </div>
+    
+    <div class="form-group">
+        <label for="content">Content:</label>
+        <textarea id="content" name="content" rows="10" required></textarea>
+    </div>
+    
+    <button type="submit" class="btn btn-primary">Create Post</button>
+</form>
+
+<h3>XSS Test Examples</h3>
+<div class="alert alert-warning">
+    <strong>Try these XSS payloads in the content field:</strong><br>
+    <code>&lt;script&gt;alert('XSS')&lt;/script&gt;</code><br>
+    <code>&lt;img src=x onerror=alert('XSS')&gt;</code><br>
+    <code>&lt;svg onload=alert('XSS')&gt;</code><br>
+    <code>&lt;iframe src="javascript:alert('XSS')"&gt;&lt;/iframe&gt;</code><br>
+    <code>&lt;body onload=alert('XSS')&gt;</code>
+</div>
+
+<h3>Template Injection Test</h3>
+<div class="alert alert-warning">
+    <strong>Try these template injection payloads:</strong><br>
+    <code>{{7*7}}</code><br>
+    <code>{{config}}</code><br>
+    <code>{{request}}</code><br>
+    <code>{{''.__class__.__mro__[2].__subclasses__()}}</code>
+</div>
+{% endblock %}

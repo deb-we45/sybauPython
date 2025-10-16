@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Vulnerable Django App{% endblock %}
+
+{% block content %}
+<h2>Welcome to the Vulnerable Django Application</h2>
+
+<div class="alert alert-warning">
+    <strong>Educational Purpose Only:</strong> This application contains intentional security vulnerabilities for learning about web application security.
+</div>
+
+<h3>Recent Blog Posts</h3>
+{% for post in posts %}
+    <div class="post">
+        <h4><a href="{% url 'post_detail' post.id %}">{{ post.title|safe }}</a></h4>
+        <p><strong>Author:</strong> {{ post.author.username }}</p>
+        <p><strong>Content:</strong> {{ post.content|safe }}</p>
+        <p><small>Created: {{ post.created_at }}</small></p>
+    </div>
+{% empty %}
+    <p>No posts available.</p>
+{% endfor %}
+
+<h3>Vulnerability Testing Areas</h3>
+<ul>
+    <li><strong>SQL Injection:</strong> Try the search function or raw SQL endpoint</li>
+    <li><strong>XSS:</strong> Create posts or comments with HTML/JavaScript</li>
+    <li><strong>CSRF:</strong> Forms don't have CSRF protection</li>
+    <li><strong>XXE:</strong> Upload XML files or use the XML processor</li>
+    <li><strong>IDOR:</strong> Access user profiles by changing the ID in the URL</li>
+    <li><strong>Path Traversal:</strong> Upload files with malicious names</li>
+    <li><strong>Information Disclosure:</strong> Check admin logs and secret data endpoints</li>
+</ul>
+
+<h3>Quick Links</h3>
+<div>
+    <a href="{% url 'search_users' %}" class="btn btn-primary">Search Users (SQL Injection)</a>
+    <a href="{% url 'create_post' %}" class="btn btn-primary">Create Post (XSS)</a>
+    <a href="{% url 'file_upload' %}" class="btn btn-primary">File Upload (Path Traversal)</a>
+    <a href="{% url 'xml_processor' %}" class="btn btn-primary">XML Processor (XXE)</a>
+    <a href="{% url 'raw_sql' %}" class="btn btn-danger">Raw SQL (Extremely Dangerous)</a>
+</div>
+{% endblock %}

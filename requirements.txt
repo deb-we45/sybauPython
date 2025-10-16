@@ -1,0 +1,9 @@
+# Vulnerable Django Application Requirements
+# WARNING: This application contains intentional security vulnerabilities
+# for educational purposes only. DO NOT use in production!
+
+Django==4.2.7
+Pillow==10.0.1
+
+# Note: This application intentionally uses older versions and configurations
+# that contain security vulnerabilities for educational purposes.
